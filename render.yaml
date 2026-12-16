@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: uber-video-backend
+    runtime: node
+    plan: free
+    rootDir: Backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: 4000
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DB_CONNECT
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
